@@ -1,0 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  # Plain HTML/CSS/JS site, assembled by a Python script (standard library only).
+  # The script requires an https API address. Set the FLOWER_SHOP_API_URL environment
+  # variable to the deployed backend; until then this falls back to the site's own
+  # address, so the build succeeds but products and orders are not available.
+  command = 'FLOWER_SHOP_API_URL="${FLOWER_SHOP_API_URL:-https://${URL#*://}}" python3 scripts/build_pages.py'
+  publish = "build/pages"
+
+[build.environment]
+  # The script derives the site's base path from this name: a name ending in
+  # ".github.io" means "served from /", which is how Netlify serves it. Any other
+  # name would prefix links and product images with "/<repository>/".
+  GITHUB_REPOSITORY = "gashbin30888/gashbin.github.io"
