@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#174d39" />
+    <meta name="description" content="گوڵی دڵخوازت هەڵبژێرە و بە ئاسانی داوا بکە." />
+    <title>گوڵفرۆشی | دەستەگوڵی دڵخوازت</title>
+    <link rel="stylesheet" href="/frontend/css/main.css" />
+    <script src="/frontend/js/config.js" defer></script>
+    <script src="/frontend/js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="گوڵفرۆشی، سەرەکی">
+        <img src="/img/logo%20hom.jpg" alt="" />
+        <span>گوڵفرۆشی</span>
+      </a>
+      <nav class="desktop-nav" aria-label="بەستەرە سەرەکییەکان">
+        <a href="#products">گوڵەکان</a>
+        <a href="/home.html">ماڵەوەی کۆن</a>
+      </nav>
+      <button class="cart-toggle" id="cart-toggle" type="button" aria-label="کردنەوەی سەبەتە">
+        <span aria-hidden="true">🛍</span>
+        <span>سەبەتە</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">گوڵ بۆ ساتە جوانەکانت</span>
+          <h1>جوانییەک لەگەڵ<br />هەر دەستەگوڵێکدا</h1>
+          <p>گوڵی دڵخوازت هەڵبژێرە، داواکارییەکەت بنێرە و لە کەلار و ناوچەکانی دەوروبەر وەریبگرە.</p>
+          <a class="hero-link" href="#products">بینینی گوڵەکان <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero-image" role="img" aria-label="دەستەگوڵێکی جوان"></div>
+        <div class="hero-badge"><span>✿</span> هەموو ساتێک جوانتر بکە</div>
+      </section>
+
+      <section class="shop-section" id="products">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">هەڵبژاردەی جوان</span>
+            <h2>گوڵەکانمان</h2>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">گەڕان بەدوای گوڵدا</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="گەڕان بەدوای گوڵدا..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="shop-layout">
+          <section class="catalog" aria-label="بەرهەمەکان">
+            <div class="filters" role="group" aria-label="جۆری گوڵ">
+              <button class="filter-button active" type="button" data-category="all" aria-pressed="true">هەمووی</button>
+              <button class="filter-button" type="button" data-category="natural" aria-pressed="false">گوڵی سروشتی</button>
+              <button class="filter-button" type="button" data-category="artificial" aria-pressed="false">گوڵی دەستکرد</button>
+            </div>
+            <p class="status-message" id="catalog-status" role="status" aria-live="polite">بەرهەمەکان بار دەکرێن...</p>
+            <div class="product-grid" id="product-grid"></div>
+          </section>
+
+          <aside class="cart-panel" id="cart-panel" aria-label="سەبەتەی کڕین">
+            <div class="cart-heading">
+              <div>
+                <span class="eyebrow">هەڵبژاردەکانت</span>
+                <h2>سەبەتە</h2>
+              </div>
+              <button class="icon-button cart-close" id="cart-close" type="button" aria-label="داخستنی سەبەتە">×</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <p class="cart-empty">هێشتا هیچ گوڵێکت هەڵنەبژاردووە.</p>
+            </div>
+            <div class="cart-summary">
+              <div><span>کۆی گشتی</span><strong id="cart-total">0 د.ع</strong></div>
+              <button class="checkout-button" id="checkout-button" type="button" disabled>تەواوکردنی داواکاری</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>گوڵفرۆشی · کەلار</span>
+      <a href="tel:07709712540">پەیوەندی: 07709712540</a>
+    </footer>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <form id="checkout-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">تەنها چەند زانیارییەک ماوە</span>
+            <h2 id="checkout-title">زانیاری گەیاندن</h2>
+          </div>
+          <button class="icon-button" id="checkout-close" type="button" aria-label="داخستن">×</button>
+        </div>
+        <label>ناوی تەواو<input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
+        <label>ژمارەی مۆبایل<input name="phone" type="tel" required minlength="7" maxlength="20" autocomplete="tel" inputmode="tel" /></label>
+        <label>ناونیشانی گەیاندن<textarea name="address" required minlength="5" maxlength="300" rows="3" autocomplete="street-address"></textarea></label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="checkout-button" id="submit-order" type="submit">ناردنی داواکاری</button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

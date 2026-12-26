@@ -1,0 +1,159 @@
+@font-face {
+  font-family: rabar_021;
+  src: url("./font/Rabar_D.ttf");
+}
+
+body {
+  /*لێرەدا کار لەسەر خودی پەیچەکە دەکەین و باککگراوند دەگۆڕین*/
+  background-color: rgb(237, 237, 237);
+  padding: 0px;
+  margin: 0px;
+}
+
+nav {
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 10px;
+  direction: ltr;
+  font-family: rabar_021;
+ 
+}
+
+ul li {
+  display: inline-flex;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.logo img {
+  width: 90px;
+  height: 40px;
+}
+
+#current {
+  background-color: green;
+}
+
+#current a {
+  color: white;
+  background-color: green;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+}
+
+.nav-links li {
+  margin-right: 40px;
+  position: relative;
+  border-radius: 10px;
+}
+
+.nav-links a {
+  padding: 10px;
+  color: black;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.nav-links li:hover,
+.nav-links a:hover {
+  cursor: pointer;
+  background-color: green;
+  transition: 0.3s;
+  color: white;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  width: 175px;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border-radius: 15px;
+  padding: 10px;
+  list-style: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  margin-right: 40px;
+}
+
+.nav-right img {
+  height: 35px;
+  margin-left: 10px;
+}
+
+/**/
+.contact {
+  margin-top: 40px;
+  width: 54%;
+  height: 500px;
+  margin-right: auto;
+  margin-left: auto;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10px;
+}
+
+h2 {
+  color: green;
+  font-family: rabar_021;
+  text-align: center;
+  padding-top: 15px;
+}
+
+input {
+  font-family: rabar_021;
+  margin-top: 60px;
+  width: 286px;
+  height: 25px;
+  border: none;
+  border-bottom: 2px crimson solid;
+  background-color: white;
+  margin-right: 50px;
+}
+
+#message {
+  font-family: rabar_021;
+  width: 580px;
+  height: 75px;
+  border-radius: 7px;
+  border: 2px crimson solid;
+  margin-right: 80px;
+}
+
+button {
+  font-family: rabar_021;
+  width: 110px;
+  border-radius: 3px;
+  height: 30px;
+  margin-right: 310px;
+  background-color: white;
+  background-color: green;
+  border-color: rgb(71, 59, 59);
+  color: white;
+}
+
+button:hover {
+  color: white;
+  font-weight: bold;
+  transition: 0.5s;
+  border-color: crimson;
+  background-color: crimson;
+  cursor: pointer;
+}
